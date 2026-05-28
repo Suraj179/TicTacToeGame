@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+
+/* ----------------------------- Tokens ------------------------------- */
+
+:root {
+  --bg: #0f0f1a;
+  --bg-2: #161625;
+
+  --cyan: #00bcd4;
+  --magenta: #d94fa3;
+  --amber: #ffc857;
+  --green: #4caf50;
+  --red: #f44336;
+
+  --text: #f1f1f1;
+  --muted: #9ca3af;
+
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+
+/* ------------------------------ Reset ------------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+
+/* ------------------------------- Body ------------------------------- */
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* -------------------------- Shared Utilities ------------------------ */
+
+#root {
+  position: relative;
+}
+
+.logo,
+.game-logo,
+.lb-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo-x {
+  color: var(--cyan);
+}
+
+.logo-o {
+  color: var(--magenta);
+}
+
+
+/* ------------------------------ Spinner ----------------------------- */
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #444;
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ------------------------------- Toast ------------------------------ */
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: #1a1a2e;
+  border: 1px solid #2d2d44;
+  z-index: 100;
+}
+
+.toast-success {
+  border-color: var(--green);
+}
+
+.toast-error {
+  border-color: var(--red);
+}
+
+.toast-info {
+  border-color: var(--cyan);
+}
+
+
+/* ----------------------------- Nav Link ----------------------------- */
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--cyan);
+}
+
+button {
+  font-family: var(--font-body);
+}

@@ -1,0 +1,292 @@
+@import './board.css';
+
+
+/* --------------------------- Game Screen ---------------------------- */
+
+.game-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px clamp(16px, 5vw, 56px);
+}
+
+
+/* ------------------------------ Header ------------------------------ */
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+}
+
+.game-logo {
+  font-size: 1.5rem;
+}
+
+.game-nav {
+  display: flex;
+  gap: 6px;
+}
+
+
+/* ------------------------------ Layout ------------------------------ */
+
+.game-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .game-main {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+
+/* ------------------------------ Sidebar ----------------------------- */
+
+.game-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.scoreboard,
+.difficulty {
+  background: #151526;
+  border: 1px solid #2d2d44;
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+
+/* ----------------------------- Scoreboard --------------------------- */
+
+.scoreboard-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  word-break: break-all;
+}
+
+.player-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  text-align: center;
+  padding: 14px 6px;
+  border-radius: var(--radius-sm);
+  background: #1c1c30;
+  border: 1px solid #2d2d44;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.stat-win .stat-value {
+  color: var(--green);
+}
+
+.stat-loss .stat-value {
+  color: var(--red);
+}
+
+.stat-draw .stat-value {
+  color: var(--amber);
+}
+
+.stat-score .stat-value {
+  color: var(--cyan);
+}
+
+
+/* ------------------------ Difficulty Selector ----------------------- */
+
+.difficulty-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.difficulty-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diff-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 11px 14px;
+  background: #1c1c30;
+  border: 1px solid #2d2d44;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.diff-btn:hover:not(:disabled) {
+  background: #24243a;
+}
+
+.diff-btn.active {
+  border-color: var(--magenta);
+  background: #2b1b2b;
+}
+
+.diff-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.diff-hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.diff-btn.active .diff-hint {
+  color: var(--text);
+}
+
+
+/* ------------------------------ Controls ---------------------------- */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ctrl-btn {
+  padding: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  background: #1a1a2e;
+  border: 1px solid #2d2d44;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ctrl-btn:hover {
+  background: #24243a;
+}
+
+.ctrl-btn.primary {
+  background: var(--cyan);
+  color: #05060f;
+  border: none;
+}
+
+.ctrl-btn.primary:hover {
+  opacity: 0.9;
+}
+
+
+/* ------------------------------ Arena ------------------------------- */
+
+.game-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+
+/* --------------------------- Status Banner -------------------------- */
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #151526;
+  border: 1px solid #2d2d44;
+  min-height: 60px;
+}
+
+.status-turn {
+  color: var(--cyan);
+}
+
+.status-thinking {
+  color: var(--magenta);
+}
+
+.status-win {
+  color: var(--green);
+}
+
+.status-loss {
+  color: var(--red);
+}
+
+.status-draw {
+  color: var(--amber);
+}
+
+
+/* -------------------------- Thinking Dots --------------------------- */
+
+.think-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.think-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--magenta);
+}
+
+.play-again {
+  width: min(360px, 80vw);
+}
+

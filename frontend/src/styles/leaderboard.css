@@ -1,0 +1,205 @@
+/* ------------------------- Leaderboard Screen ----------------------- */
+
+.leaderboard-screen {
+  min-height: 100vh;
+  padding: 20px clamp(16px, 5vw, 56px) 60px;
+}
+
+
+/* ------------------------------ Header ------------------------------ */
+
+.lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 28px;
+}
+
+.lb-logo {
+  font-size: 1.5rem;
+}
+
+
+/* -------------------------- Loading / Error ------------------------- */
+
+.lb-loading,
+.lb-error {
+  text-align: center;
+  margin-top: 60px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.lb-error {
+  color: var(--red);
+}
+
+
+/* ------------------------------- Grid ------------------------------- */
+
+.lb-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .lb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ------------------------------ Panels ------------------------------ */
+
+.lb-panel {
+  background: #151526;
+  border: 1px solid #2d2d44;
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 1.05rem;
+  padding: 12px 0;
+}
+
+
+/* ------------------------- Leaderboard Table ------------------------ */
+
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lb-table th {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 6px;
+  border-bottom: 1px solid #2d2d44;
+}
+
+.lb-table th:nth-child(2) {
+  text-align: left;
+}
+
+.lb-table td {
+  text-align: center;
+  padding: 12px 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-bottom: 1px solid #2d2d44;
+}
+
+.lb-table td.name {
+  text-align: left;
+  font-family: var(--font-display);
+}
+
+.lb-table td.score {
+  color: var(--cyan);
+}
+
+.lb-table tr.me {
+  background: #1f1f35;
+}
+
+.lb-table tr.me td.name::after {
+  content: ' (you)';
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+
+/* ---------------------------- Rank Colors --------------------------- */
+
+.rank {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.rank-1 {
+  color: #ffd23f;
+}
+
+.rank-2 {
+  color: #cfd8e3;
+}
+
+.rank-3 {
+  color: #d98a4b;
+}
+
+
+/* --------------------------- Match History -------------------------- */
+
+.match-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #1c1c30;
+  border: 1px solid #2d2d44;
+  border-radius: var(--radius-sm);
+}
+
+
+/* ---------------------------- Result Badge -------------------------- */
+
+.result-badge {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.badge-win {
+  color: #fff;
+  background: var(--green);
+}
+
+.badge-loss {
+  color: #fff;
+  background: var(--red);
+}
+
+.badge-draw {
+  color: #111;
+  background: var(--amber);
+}
+
+.match-diff {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.match-time {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

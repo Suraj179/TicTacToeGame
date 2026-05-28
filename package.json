@@ -1,0 +1,14 @@
+{
+  "name": "tic-tac-toe",
+  "version": "1.0.0",
+  "description": "Full-stack Tic Tac Toe — React + Express + MySQL with a minimax AI bot (easy/intermediate/expert).",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build"
+  },
+  "keywords": ["tic-tac-toe", "react", "express", "mysql", "minimax", "ai"],
+  "license": "MIT"
+}
